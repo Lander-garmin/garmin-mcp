@@ -43,7 +43,7 @@ def _sessions(letter: str) -> list[list[str]]:
         [wednesday],
         ["Pesas Push 65 min"],
         ["Series 5x1000"],
-        ["Bici larga 2h30"],
+        [],
         ["Tirada larga 18 km"],
     ]
 

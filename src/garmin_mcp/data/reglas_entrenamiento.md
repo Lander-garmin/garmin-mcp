@@ -6,7 +6,7 @@ plantilla existente o entreno anterior de Garmin: nunca copies una plantilla vie
 
 ## Atleta
 - Lander, 22 años, 70 kg, 174 cm. Corredor (medio maratón 1:42), pulso en reposo base 42-46.
-- También hace gimnasio y bici. Objetivos: mucho volumen aeróbico, perder peso y progresar en
+- También hace gimnasio y carrera. Objetivos: mucho volumen aeróbico, perder peso y progresar en
   fuerza sin ganar volumen de pierna. Reparto de intensidad 80/20.
 - Reloj: Forerunner 55. La fuerza se hace con la app "Pesas" del reloj, que carga el entreno de
   fuerza programado para hoy en el calendario de Garmin.
@@ -21,7 +21,7 @@ La letra de la semana la calcula `get_training_rules` (19-25/10/2026 = B; despu�
 | X | 17:30 | Semana A: Pesas Legs · Semana B: Pesas Hyrox |
 | J | 17:30 | Pesas Push |
 | V | 18:30 | Series: 20' calentamiento + 5x1000 a 4:05-4:15 con 2' de recuperación + 10' vuelta a la calma (~10 km) |
-| S | 10:00 | Bici larga 2 h 30 a 119-139 ppm |
+| S | — | Descanso total. Nunca se programa nada. |
 | D | 10:00 | Tirada larga de 18 km por pulso: media 145-155 ppm, nunca por encima de 159, sin objetivo de ritmo |
 
 - Nombres en el calendario: "Plan <letra día> <dd/mm> <descripción>". Ejemplo:
@@ -116,16 +116,13 @@ Carrera: `preview_running_workout` / `create_running_workout`:
   ritmo. La nota indica "máximo 159".
 - Series: por ritmo, como ahora.
 
-Bici:
-`preview_cycling_workout` / `create_cycling_workout` con pasos por tiempo y 119-139 ppm.
-
 ## Revisión semanal de entrenador (cada domingo, antes de crear la semana siguiente)
 QUÉ REVISAR:
 - Carrera: ritmo por km, pulso medio y máximo, deriva de pulso, tiempo en zonas, pulso en las
   recuperaciones de las series, y la sensación (`feel`) y el RPE (`rpe`) que Lander puso en el reloj.
 - Fuerza: reps y kg hechos frente a los planificados (`get_strength_sets`), y series completadas
   o fallidas. La sensación y el RPE de la app Pesas también están en la actividad.
-- Bici y Hyrox: duración, pulso y tiempo en zonas.
+- Hyrox: duración, pulso y tiempo en zonas.
 - Recuperación: pulso en reposo frente a su base de 42-46, sueño y Body Battery.
 
 REGLAS DE DECISIÓN (sube / mantiene / baja):
@@ -135,9 +132,6 @@ REGLAS DE DECISIÓN (sube / mantiene / baja):
   - Falla dos semanas seguidas -> baja un 10 %.
   - Excepciones: sentadilla fija en 80 kg; trineo +10 kg solo si completa los 60 s sin parar
     (tope 152 kg); dominadas, lastre solo tras 3x12 limpias.
-- Bici:
-  - Pulso medio <= 139 -> se mantiene o sube volumen.
-  - Pulso por encima de 139 -> misma duración y aviso de bajar el ritmo.
 - Series:
   - Ritmo en objetivo, pulso de recuperación por debajo de 150 y RPE <= 8 -> progresa
     (5x1000 o 4:00-4:05).
