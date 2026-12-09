@@ -235,23 +235,77 @@ def test_cycling_workout_uses_cycling_sport_and_hr_target() -> None:
         build_cycling_workout(paced)
 
 
+def _names(plan: dict[str, Any]) -> list[list[str]]:
+    return [d["names"] for d in plan["days"]]
+
+
+REST = ["Descanso total (no programar)"]
+
+
 def test_week_letters_alternate_from_reference() -> None:
     assert rules.week_letter(dt.date(2026, 10, 19)) == "B"
     assert rules.week_letter(dt.date(2026, 10, 25)) == "B"
     assert rules.week_letter(dt.date(2026, 10, 26)) == "A"
     assert rules.week_letter(dt.date(2026, 10, 14)) == "A"
-    plan = rules.week_plan(dt.date(2026, 10, 21))
-    assert plan["days"][0]["names"] == ["Descanso total (no programar)"]
-    assert plan["days"][2]["names"] == ["Plan X 21/10 Pesas Hyrox 55 min"]
-    # Tuesday is Pull only: no run after the gym (Lander, 27/10/2026)
-    assert plan["days"][1]["names"] == ["Plan M 20/10 Pesas Pull 65 min"]
-    # Saturday is a full rest day, same mechanism as Monday (no bike since 11/2026)
-    assert plan["days"][5]["names"] == plan["days"][0]["names"] == ["Descanso total (no programar)"]
+    assert rules.week_letter(dt.date(2026, 12, 28)) == "B"
+    assert rules.week_letter(dt.date(2027, 1, 4)) == "A"
+
+
+def test_no_running_week_after_the_marathon() -> None:
+    plan = rules.week_plan(dt.date(2026, 12, 14))
+    assert _names(plan) == [
+        REST,
+        ["Plan M 15/12 Pesas Hyrox Piernas 70 min"],
+        ["Plan X 16/12 Pesas Motor Z2 50 min"],
+        ["Plan J 17/12 Pesas Push 70 min"],
+        ["Plan V 18/12 Pesas Hyrox sin carrera 55 min"],
+        ["Plan S 19/12 Pesas Pull 70 min"],
+        ["Plan D 20/12 Pesas Motor Z2 60 min"],
+    ]
+    assert "sin carrera" in plan["note"]
+
+
+def test_back_to_running_week() -> None:
+    plan = rules.week_plan(dt.date(2026, 12, 23))
+    assert _names(plan)[2] == ["Plan X 23/12 Rodaje Z2 8 km"]
+    assert _names(plan)[4] == ["Plan V 25/12 Rodaje suave 8 km"]
+    assert _names(plan)[6] == ["Plan D 27/12 Tirada larga 12 km"]
+
+
+def test_standard_week_and_friday_quality_by_letter() -> None:
+    b = rules.week_plan(dt.date(2026, 12, 28))
+    assert _names(b) == [
+        REST,
+        ["Plan M 29/12 Pesas Hyrox Piernas 70 min"],
+        ["Plan X 30/12 Rodaje Z2 10 km"],
+        ["Plan J 31/12 Pesas Push 70 min"],
+        ["Plan V 01/01 Umbral 3x2 km"],
+        ["Plan S 02/01 Pesas Pull 70 min"],
+        ["Plan D 03/01 Tirada larga 13 km"],
+    ]
+    a = rules.week_plan(dt.date(2027, 1, 4))
+    assert _names(a)[4] == ["Plan V 08/01 Series 5x1000"]
+    assert _names(a)[2] == ["Plan X 06/01 Rodaje Z2 11 km"]
+
+
+def test_distances_cap_and_monthly_half_marathon() -> None:
+    assert rules.easy_run_km(dt.date(2027, 3, 3)) == 14  # capped
+    assert rules.long_run_km(dt.date(2027, 1, 31)) == 21.1  # last Sunday of January
+    assert rules.long_run_km(dt.date(2027, 1, 24)) == 16.0
+    assert rules.long_run_km(dt.date(2027, 6, 6)) == 21.0  # capped
+    names = _names(rules.week_plan(dt.date(2027, 1, 31)))
+    assert names[6] == ["Plan D 31/01 Tirada larga 21,1 km"]
+
+
+def test_weeks_before_the_plan_are_not_scheduled() -> None:
+    plan = rules.week_plan(dt.date(2026, 12, 9))
+    assert all(n == ["Fuera del plan (no programar)"] for n in _names(plan))
 
 
 @pytest.mark.asyncio
 async def test_get_training_rules_returns_rules_and_next_week() -> None:
-    out = await rules.get_training_rules("2026-10-18")
-    assert out["next_week"]["letter"] == "B" and out["next_week"]["monday"] == "2026-10-19"
-    assert "Hiperextensión con disco de 20 kg" in out["rules"]
-    assert "SIN aducción" in out["rules"]
+    out = await rules.get_training_rules("2026-12-13")
+    assert out["next_week"]["monday"] == "2026-12-14"
+    assert "Pesos oficiales Hyrox" in out["rules"]
+    assert "202 kg con trineo" in out["rules"]
+    assert "PENDIENTE: fecha de maratón" in out["rules"]

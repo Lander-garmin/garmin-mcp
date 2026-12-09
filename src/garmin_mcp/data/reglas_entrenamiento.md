@@ -5,68 +5,136 @@ del conector Sync EU. Las correcciones de Lander prevalecen sobre cualquier dato
 plantilla existente o entreno anterior de Garmin: nunca copies una plantilla vieja.
 
 ## Atleta
-- Lander, 22 años, 70 kg, 174 cm. Corredor (medio maratón 1:42), pulso en reposo base 42-46.
-- También hace gimnasio y carrera. Objetivos: mucho volumen aeróbico, perder peso y progresar en
-  fuerza sin ganar volumen de pierna. Reparto de intensidad 80/20.
+- Lander, 23 años, 70 kg, 173 cm. Lleva 10 años corriendo. Maratón de Valencia 06/12/2026 en
+  3:27:34. Media maratón 1:39:42. Pulso en reposo base 42-46.
 - Reloj: Forerunner 55. La fuerza se hace con la app "Pesas" del reloj, que carga el entreno de
   fuerza programado para hoy en el calendario de Garmin.
 
-## Calendario semanal (se alternan semana A y semana B)
+## Objetivos (desde el 14/12/2026)
+1. Hyrox serio en 2027, aspirando a categoría Pro.
+2. Hipertrofia: ganar músculo de tren superior y marcar, perdiendo grasa con mucho cardio.
+3. Seguir mejorando en carrera para bajar de 3 horas en el próximo maratón (ritmo 4:15/km).
+
+## Calendario semanal tipo (se aplica completo desde el 28/12/2026)
 La letra de la semana la calcula `get_training_rules` (19-25/10/2026 = B; después alternan).
+Ahora la letra solo decide la sesión de calidad del viernes.
 
-| Día | Hora | Sesión |
-|---|---|---|
-| L | — | Descanso total. Nunca se programa nada. |
-| M | 17:30 | Pesas Pull. Solo pesas: NO se programa rodaje el martes (decisión de Lander, 27/10/2026) |
-| X | 17:30 | Semana A: Pesas Legs · Semana B: Pesas Hyrox |
-| J | 17:30 | Pesas Push |
-| V | 18:30 | Series: 20' calentamiento + 5x1000 a 4:05-4:15 con 2' de recuperación + 10' vuelta a la calma (~10 km) |
-| S | — | Descanso total. Nunca se programa nada. |
-| D | 10:00 | Tirada larga de 18 km por pulso: media 145-155 ppm, nunca por encima de 159, sin objetivo de ritmo |
+| Día | Hora | Sesión | Nombre en calendario |
+|---|---|---|---|
+| L | — | Descanso total. Nunca se programa nada. | — |
+| M | 17:30 | Pesas Hyrox Piernas + finisher | Plan M dd/mm Pesas Hyrox Piernas 70 min |
+| X | 18:30 | Rodaje Z2 | Plan X dd/mm Rodaje Z2 N km |
+| J | 17:30 | Pesas Push + finisher | Plan J dd/mm Pesas Push 70 min |
+| V | 18:30 | Calidad: semana A series · semana B umbral | Plan V dd/mm Series 5x1000 / Plan V dd/mm Umbral 3x2 km |
+| S | 11:00 | Pesas Pull + finisher | Plan S dd/mm Pesas Pull 70 min |
+| D | 10:00 | Tirada larga por pulso | Plan D dd/mm Tirada larga N km |
 
-- Nombres en el calendario: "Plan <letra día> <dd/mm> <descripción>". Ejemplo:
-  "Plan X 21/10 Pesas Hyrox 55 min". Las sesiones de fuerza llevan SIEMPRE la palabra "Pesas".
-- Legs nunca la víspera de las series ni de la tirada larga. Nunca dos días duros seguidos.
+Principios del reparto:
+- Los días duros de pierna son M (fuerza), V (calidad) y D (tirada). J y S son tren superior.
+- Nunca pierna pesada la víspera de las series ni de la tirada.
+- Cada sesión de gimnasio dura unos 70 min: unos 50 min de fuerza y 15-20 min de finisher de cardio
+  Hyrox.
+- Nombres en el calendario: "Plan <letra día> <dd/mm> <descripción>". Las sesiones de fuerza llevan
+  SIEMPRE la palabra "Pesas". `get_training_rules` devuelve los nombres de cada semana; la N de los
+  kilómetros es la de partida y la revisión del domingo puede cambiarla.
 
-## Reglas de fuerza (todas las sesiones)
-- Como máximo 6 bloques y unos 60-65 min.
-- Primer ejercicio: 1 serie de calentamiento a peso ligero + 3 series de trabajo. Resto de
-  ejercicios: 3 series. Sin include_warmup.
-- Descanso de 180 s en todos los ejercicios, con cuenta atrás.
-- exercise_name y category en inglés (enum de Garmin). La nota empieza por el nombre en
-  castellano y sigue con el objetivo de progresión.
+## Vuelta tras el maratón (excepciones con fecha)
+- Semana 14-20/12: SIN CARRERA (recuperación de piernas). Las sesiones de carrera se sustituyen por
+  cardio de máquinas:
+  - X 16/12: "Plan X 16/12 Pesas Motor Z2 50 min": 10' de remo suave + 3 rondas de 1000 m de remo +
+    1000 m de SkiErg a 130-145 ppm + 3 paseos de granjero de 100 m con 2x24 kg.
+  - V 18/12: "Plan V 18/12 Pesas Hyrox sin carrera 55 min": 10' de bici suave + 3 rondas (2' de
+    descanso entre rondas) de 1000 m de SkiErg + trineo 60 s con 110 kg + 1000 m de remo +
+    20 zancadas con mancuernas de 10 kg + 30 wall balls de 6 kg.
+  - D 20/12: "Plan D 20/12 Pesas Motor Z2 60 min": 10' de bici suave + 3 rondas de 1500 m de remo +
+    1000 m de SkiErg + 5' de bici a 130-145 ppm.
+  - M, J y S: las pesas de la semana tipo (Hyrox Piernas, Push y Pull con sus finishers), sin subir
+    ninguna carga. En el finisher del martes, los 3x1 km de cinta se cambian por 3x1000 m de remo.
+- Semana 21-27/12 (vuelta a correr): X rodaje Z2 de 8 km · V rodaje suave de 8 km + 6 rectas de
+  80 m (sin series) · D tirada de 12 km. La fuerza ya progresa con normalidad.
+- Desde el 28/12 se aplica la semana tipo completa.
+
+## Reglas de fuerza (hipertrofia)
+- Máximo 6 bloques, contando el finisher como bloque.
+- 1 serie de calentamiento en el primer bloque + 3 series de trabajo en todos los bloques de fuerza.
+  Descanso de 180 s.
+- Intensidad de hipertrofia: la última serie de cada ejercicio, a 1-2 repeticiones del fallo. Se
+  indica en la `note`.
+- Finisher: un bloque con `sets` = número de rondas, distancias en `meters`, tiempos en `seconds`,
+  y descanso entre rondas de 90 s.
+- exercise_name y category en inglés (enum de Garmin). La nota empieza por el nombre en castellano
+  y sigue con el objetivo de progresión.
 - Pesos en kg.
 - Las correcciones de Lander prevalecen sobre cualquier dato histórico o plantilla existente.
 
-### PULL (pesos de partida)
-1. Chin Up (dominada SIN goma) x12. Lastre cuando haga 3x12 limpias.
-2. Barbell Bent Over Row 82,5 kg x12.
-3. Straight Arm Pulldown 34 kg x12.
-4. Hiperextensión con disco de 20 kg x20.
-5. Dumbbell Hammer Curl 28 kg x12.
-6. SUPERSERIE: Toes To Bar x15 + Crunch x12 (descanso solo tras el bloque).
-
-### PUSH (pesos de partida)
-1. Barbell Bench Press 75 kg x8. No priorizar pecho.
-2. SUPERSERIE: Seated Dumbbell Shoulder Press 44 kg x12 + Plate Front Raise 10 kg x12.
-3. Cable Crossover 30 kg x12.
-4. SUPERSERIE (doble serie): Triceps Pressdown 22,5 kg x12 -> directo 15 kg x10.
-5. Dumbbell Lateral Raise 14 kg x20.
-6. Face Pull 35 kg x12.
-
-### LEGS (semana A)
-1. Barbell Back Squat 80 kg x8. Peso FIJO, no se sube.
-2. Dumbbell Walking Lunge 17 kg x12.
+### HYROX PIERNAS (martes)
+1. Sentadilla (BARBELL_BACK_SQUAT) 80 kg x8. Peso FIJO.
+2. SUPERSERIE: Zancadas con mancuernas 17 kg x12 + Wall balls 6 kg x20.
 3. Hiperextensión con disco de 20 kg x20.
-4. Seated Calf Raise 20 kg x12.
-5. Hip Abduction Machine 60 kg x15. Solo abducción, SIN aducción.
-6. Sled Push 3x60 s con 110 kg totales (trineo + discos) y cuenta atrás.
+4. Paseo de granjero (CARRY / FARMERS_WALK) 2x24 kg x 100 m.
+5. Sled Push 3x60 s con 110 kg totales. Progresión: +10 kg si completa los 60 s sin parar.
+6. FINISHER (3 rondas, 90 s de descanso): 1 km de cinta a 4:30-4:45 + 500 m de SkiErg. Semana
+   14-20/12: 1000 m de remo en lugar de la cinta.
 
-### HYROX (semana B, unos 55 min)
-- 10' de calentamiento.
-- 3 rondas, 2' de descanso entre rondas: 1 km en cinta a ~4:45 -> 500 m SkiErg -> Sled Push 60 s
-  (mismo peso y progresión que en Legs) -> 500 m remo -> 20 zancadas con mancuernas de 10 kg ->
-  30 wall balls de 6 kg.
+### PUSH (jueves)
+1. SUPERSERIE (con calentamiento): Press de hombro sentado con mancuernas 44 kg x12 + Elevación
+   frontal con disco 10 kg x12.
+2. Press banca 77,5 kg x8. El pecho no se prioriza.
+3. Doble serie de tríceps en un bloque: Tríceps polea 22,5 kg x12 -> directo 15 kg x10.
+4. SUPERSERIE: Elevaciones laterales 16,5 kg x20 + Face pull 37,5 kg x12.
+5. FINISHER (5 rondas, sin descanso extra): 2 min de bici estática (INDOOR_BIKE / STATIONARY_BIKE)
+   a 160-170 ppm + 1 min suave. El minuto suave es la recuperación: `rest_seconds` al mínimo
+   del conector (5 s).
+
+### PULL (sábado)
+1. Dominada (CHIN_UP) con 5 kg de lastre x10 (con lastre: PULL_UP / WEIGHTED_CHIN_UP).
+   Calentamiento sin lastre x8. Cuando haga 3x12 con lastre: +2,5 kg.
+2. Remo con barra 85 kg x12.
+3. Jalón con brazos rectos 34 kg x12.
+4. Curl martillo 33 kg x12.
+5. SUPERSERIE: Pies a barra x15 + Abdominal corto x12.
+6. FINISHER (3 rondas, 90 s de descanso): 500 m de SkiErg + 500 m de remo ergómetro, RPE 7 (al
+   día siguiente hay tirada).
+
+### Progresión de fuerza (doble progresión)
+- Todas las series de trabajo con las repeticiones objetivo -> +2,5 kg la semana siguiente.
+- Falla repeticiones -> mantiene. Falla dos semanas seguidas -> baja un 10 %.
+- Excepciones: la sentadilla se queda en 80 kg; el trineo sube solo según su regla; en la semana
+  14-20/12 no se sube nada.
+- Estaciones Hyrox (trineo, wall balls, zancadas, granjero): progresan hacia los pesos de la
+  categoría Open y después hacia los de Pro (tabla siguiente).
+
+### Pesos oficiales Hyrox (hombres)
+Fuente: HYROX Rulebook Single, Season 26/27 (tabla de la página 8 y apartados 8.6, 8.7 y 8.8),
+https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf (consultado el 09/12/2026).
+
+| Estación | Open hombres | Pro hombres |
+|---|---|---|
+| Sled Push (4 x 12,5 m) | 152 kg con trineo | 202 kg con trineo |
+| Sled Pull (4 x 12,5 m) | 103 kg con trineo | 153 kg con trineo |
+| Farmers Carry (200 m) | 2 x 24 kg | 2 x 32 kg |
+| Sandbag Lunges (100 m) | saco de 20 kg | saco de 30 kg |
+| Wall Balls (100 reps, diana a 3,00 m) | 6 kg | 9 kg |
+
+## Carrera (objetivo: maratón sub-3, ritmo 4:15/km)
+- Rodaje Z2 (miércoles): por distancia, pulso medio <=145, sin objetivo de ritmo. Desde el 28/12:
+  10 km + 6 rectas de 80 m, subiendo 1 km por semana hasta 14 km.
+- Calidad (viernes, desde el 01/01/2027):
+  - Semana A, series: 20' de calentamiento + 5x1000 a 4:05-4:15 con 2' de recuperación + 10' de
+    vuelta a la calma.
+  - Semana B, umbral: 20' de calentamiento + 3x2 km a 4:15-4:20 con 2' de recuperación + 10' de
+    vuelta a la calma.
+  - Progresan con la regla de las series: ritmo en objetivo, pulso de recuperación por debajo de
+    150 y RPE <=8.
+- Tirada larga (domingo): por distancia, pulso medio 145-155, nunca por encima de 159. Desde 12 km
+  (27/12) sube 1-2 km por semana si cumple pulso y RPE <=6, con tope de 21 km. Se mantiene el
+  medio maratón (21,1 km) el último domingo de cada mes, salvo diciembre: el primero será el
+  31/01/2027.
+- Volumen semanal de carrera: como máximo +10 % por semana desde el 28/12.
+
+### Bloque específico de maratón
+PENDIENTE: fecha de maratón. Se definirá entonces (tiradas de 26-32 km con kilómetros a ritmo de
+maratón).
 
 ## Cómo se escribe cada entreno en el conector (obligatorio)
 Fuerza: `preview_strength_workout` -> revisar -> `create_strength_workout` con el token ->
@@ -110,41 +178,43 @@ Fuerza: `preview_strength_workout` -> revisar -> `create_strength_workout` con e
 | SkiErg | CHOP | CHOP | SkiErg |
 | Remo ergómetro | ROW | INDOOR_ROW | Remo ergometro |
 | Wall balls | SQUAT | WALL_BALL | Wall balls |
+| Dominada con lastre | PULL_UP | WEIGHTED_CHIN_UP | Dominada lastre |
+| Paseo de granjero | CARRY | FARMERS_WALK | Paseo granjero |
+| Bici estática | INDOOR_BIKE | STATIONARY_BIKE | Bici estatica |
 
 Carrera: `preview_running_workout` / `create_running_workout`:
+- Rodaje Z2 (y rodaje suave de la semana 21-27/12): paso por distancia (`distance_meters`),
+  `hr_min_bpm: 119`, `hr_max_bpm: 145`, sin ritmo; después, repeat de 6 x (80 m de recta sin
+  objetivo + recuperación andando).
 - Tirada larga: paso por distancia (`distance_meters`), `hr_min_bpm: 145`, `hr_max_bpm: 155`, sin
   ritmo. La nota indica "máximo 159".
-- Series: por ritmo, como ahora.
+- Series (semana A): 20' de calentamiento + repeat 5 x (1000 m a 4:05-4:15 + 2' de recuperación) +
+  10' de vuelta a la calma, por ritmo.
+- Umbral (semana B): 20' de calentamiento + repeat 3 x (2000 m a 4:15-4:20 + 2' de recuperación) +
+  10' de vuelta a la calma, por ritmo.
 
 ## Revisión semanal de entrenador (cada domingo, antes de crear la semana siguiente)
 QUÉ REVISAR:
 - Carrera: ritmo por km, pulso medio y máximo, deriva de pulso, tiempo en zonas, pulso en las
   recuperaciones de las series, y la sensación (`feel`) y el RPE (`rpe`) que Lander puso en el reloj.
 - Fuerza: reps y kg hechos frente a los planificados (`get_strength_sets`), y series completadas
-  o fallidas. La sensación y el RPE de la app Pesas también están en la actividad.
-- Hyrox: duración, pulso y tiempo en zonas.
+  o fallidas: kg x repeticiones de la última serie de cada ejercicio frente al objetivo. La
+  sensación y el RPE de la app Pesas también están en la actividad.
+- Finisher y sesiones de máquinas: tiempo total y pulso medio.
 - Recuperación: pulso en reposo frente a su base de 42-46, sueño y Body Battery.
+- Peso corporal semanal si está en `get_weigh_ins`, para seguir la pérdida de grasa.
 
 REGLAS DE DECISIÓN (sube / mantiene / baja):
-- Fuerza:
-  - Todas las series completas con las reps objetivo -> +2,5 kg la semana siguiente.
-  - Falla reps -> mantiene.
-  - Falla dos semanas seguidas -> baja un 10 %.
-  - Excepciones: sentadilla fija en 80 kg; trineo +10 kg solo si completa los 60 s sin parar
-    (tope 152 kg); dominadas, lastre solo tras 3x12 limpias.
-- Series:
-  - Ritmo en objetivo, pulso de recuperación por debajo de 150 y RPE <= 8 -> progresa
-    (5x1000 o 4:00-4:05).
+- Fuerza: la doble progresión de arriba.
+- Rodaje Z2: pulso medio <=145 -> +1 km la semana siguiente, hasta 14 km. Si pasa de 145 -> misma
+  distancia y aviso.
+- Calidad (series y umbral):
+  - Ritmo en objetivo, pulso de recuperación por debajo de 150 y RPE <= 8 -> progresa.
   - Si no se cumple -> repite la misma sesión.
 - Tirada larga:
   - Pulso medio <= 155, máximo <= 159 y RPE <= 6 -> +1-2 km, hasta 21 km.
   - Si no se cumple -> se repite.
-  - Una vez al mes (último domingo del mes) la tirada es un medio maratón completo (21,1 km) con
-    las mismas condiciones de pulso. Excepción: el domingo 25/10/2026 (semana base) lleva 18 km;
-    el primer medio maratón es el 29/11/2026.
-- Volumen de carrera: dos carreras por semana (series del viernes ~10 km + tirada del domingo).
-  Desde la semana base, la tirada sube según su regla y el total semanal,
-  como máximo +10 % por semana.
+- Volumen de carrera: como máximo +10 % por semana desde el 28/12.
 - Pulso en reposo 3 o más ppm por encima de la base durante 2 días, o RPE alto en sesiones
   suaves -> semana de mantenimiento o descarga, sin subir nada.
 - Si falta la valoración del reloj en una sesión, decide solo con datos objetivos y señálalo.
