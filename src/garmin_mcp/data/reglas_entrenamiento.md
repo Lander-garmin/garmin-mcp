@@ -126,10 +126,12 @@ https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf (consultado el
     vuelta a la calma.
   - Progresan con la regla de las series: ritmo en objetivo, pulso de recuperación por debajo de
     150 y RPE <=8.
-- Tirada larga (domingo): por distancia, pulso medio 145-155, nunca por encima de 159. Desde 12 km
-  (27/12) sube 1-2 km por semana si cumple pulso y RPE <=6, con tope de 21 km. Se mantiene el
-  medio maratón (21,1 km) el último domingo de cada mes, salvo diciembre: el primero será el
-  31/01/2027.
+- Tirada larga (domingo): por distancia, pulso medio 145-155, nunca por encima de 159.
+  - Progresión por defecto de +2 km por semana: 27/12 12 km, 03/01 14 km, 10/01 16 km, 17/01 18 km,
+    24/01 19 km y 31/01/2027 medio maratón (21,1 km).
+  - Después, +1-2 km por semana según la revisión (si cumple pulso y RPE <=6), con tope de 21 km.
+  - Se mantiene el medio maratón (21,1 km) el último domingo de cada mes, salvo diciembre: el
+    primero es el 31/01/2027.
 - Volumen semanal de carrera: como máximo +10 % por semana desde el 28/12.
 
 ### Bloque específico de maratón
@@ -212,7 +214,8 @@ REGLAS DE DECISIÓN (sube / mantiene / baja):
   - Ritmo en objetivo, pulso de recuperación por debajo de 150 y RPE <= 8 -> progresa.
   - Si no se cumple -> repite la misma sesión.
 - Tirada larga:
-  - Pulso medio <= 155, máximo <= 159 y RPE <= 6 -> +1-2 km, hasta 21 km.
+  - Hasta el 31/01/2027 sigue la progresión por defecto (+2 km por semana) si cumple pulso y RPE.
+  - Después: pulso medio <= 155, máximo <= 159 y RPE <= 6 -> +1-2 km, hasta 21 km.
   - Si no se cumple -> se repite.
 - Volumen de carrera: como máximo +10 % por semana desde el 28/12.
 - Pulso en reposo 3 o más ppm por encima de la base durante 2 días, o RPE alto en sesiones

@@ -31,8 +31,17 @@ PLAN_START = dt.date(2026, 12, 14)  # earlier weeks are outside this plan
 STANDARD_FROM = dt.date(2026, 12, 28)  # full standard week from here on
 FIRST_STANDARD_WEDNESDAY = dt.date(2026, 12, 30)
 EASY_RUN_START_KM, EASY_RUN_MAX_KM = 10, 14
-LONG_RUN_BASE_DAY, LONG_RUN_BASE_KM, LONG_RUN_MAX_KM = dt.date(2026, 12, 27), 12, 21
+LONG_RUN_BASE_KM, LONG_RUN_MAX_KM = 12, 21
+# Long-run ramp set by Lander (+2 km a week, 19 the week before the first half).
+LONG_RUN_RAMP: dict[dt.date, int] = {
+    dt.date(2026, 12, 27): 12,
+    dt.date(2027, 1, 3): 14,
+    dt.date(2027, 1, 10): 16,
+    dt.date(2027, 1, 17): 18,
+    dt.date(2027, 1, 24): 19,
+}
 FIRST_HALF_MARATHON = dt.date(2027, 1, 31)  # then the last Sunday of every month
+AFTER_HALF_FIRST_SUNDAY, AFTER_HALF_START_KM = dt.date(2027, 2, 7), 20
 
 LEGS = "Pesas Hyrox Piernas 70 min"
 PUSH = "Pesas Push 70 min"
@@ -94,12 +103,21 @@ def _is_last_sunday_of_month(day: dt.date) -> bool:
 
 
 def long_run_km(sunday: dt.date) -> float:
-    """Default Sunday long run: 12 km on 27/12, +1 km a week up to 21; a half
-    marathon on the last Sunday of each month from 31/01/2027."""
+    """Default Sunday long run.
+
+    Lander's ramp (+2 km a week): 27/12 12 km, 03/01 14, 10/01 16, 17/01 18,
+    24/01 19, 31/01 half marathon. A half marathon on the last Sunday of each
+    month from then on. Other Sundays after the first half marathon start at
+    20 km (07/02) and add 1 km a week up to 21; the weekly review may change it.
+    """
     if sunday >= FIRST_HALF_MARATHON and _is_last_sunday_of_month(sunday):
         return 21.1
-    weeks = max(0, (sunday - LONG_RUN_BASE_DAY).days // 7)
-    return float(min(LONG_RUN_BASE_KM + weeks, LONG_RUN_MAX_KM))
+    if sunday in LONG_RUN_RAMP:
+        return float(LONG_RUN_RAMP[sunday])
+    if sunday < FIRST_HALF_MARATHON:
+        return float(LONG_RUN_BASE_KM)
+    weeks = max(0, (sunday - AFTER_HALF_FIRST_SUNDAY).days // 7)
+    return float(min(AFTER_HALF_START_KM + weeks, LONG_RUN_MAX_KM))
 
 
 def _sessions(monday: dt.date, letter: str) -> list[list[str]]:

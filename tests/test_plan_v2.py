@@ -281,7 +281,7 @@ def test_standard_week_and_friday_quality_by_letter() -> None:
         ["Plan J 31/12 Pesas Push 70 min"],
         ["Plan V 01/01 Umbral 3x2 km"],
         ["Plan S 02/01 Pesas Pull 70 min"],
-        ["Plan D 03/01 Tirada larga 13 km"],
+        ["Plan D 03/01 Tirada larga 14 km"],
     ]
     a = rules.week_plan(dt.date(2027, 1, 4))
     assert _names(a)[4] == ["Plan V 08/01 Series 5x1000"]
@@ -290,8 +290,12 @@ def test_standard_week_and_friday_quality_by_letter() -> None:
 
 def test_distances_cap_and_monthly_half_marathon() -> None:
     assert rules.easy_run_km(dt.date(2027, 3, 3)) == 14  # capped
-    assert rules.long_run_km(dt.date(2027, 1, 31)) == 21.1  # last Sunday of January
-    assert rules.long_run_km(dt.date(2027, 1, 24)) == 16.0
+    # Lander's ramp: +2 km a week, 19 km the week before the first half marathon
+    ramp = [rules.long_run_km(dt.date(2026, 12, 27) + dt.timedelta(weeks=i)) for i in range(6)]
+    assert ramp == [12.0, 14.0, 16.0, 18.0, 19.0, 21.1]
+    assert rules.long_run_km(dt.date(2027, 2, 7)) == 20.0
+    assert rules.long_run_km(dt.date(2027, 2, 14)) == 21.0
+    assert rules.long_run_km(dt.date(2027, 2, 28)) == 21.1  # last Sunday of February
     assert rules.long_run_km(dt.date(2027, 6, 6)) == 21.0  # capped
     names = _names(rules.week_plan(dt.date(2027, 1, 31)))
     assert names[6] == ["Plan D 31/01 Tirada larga 21,1 km"]
