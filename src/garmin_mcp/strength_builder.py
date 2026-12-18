@@ -64,6 +64,12 @@ _UNIT_METER = {"unitId": 1, "unitKey": "meter", "factor": 100.0}
 
 # Lint threshold for previews (house rule: at most 6 blocks per session).
 MAX_BLOCKS = 6
+# Exercises Lander's rules make mandatory by workout name (word in the name,
+# required exerciseName, preview warning). See "Ejercicios obligatorios".
+REQUIRED_EXERCISES = (
+    ("Push", "BARBELL_BENCH_PRESS", "Falta Press banca, obligatorio en Push"),
+    ("Pull", "STRAIGHT_ARM_PULLDOWN", "Falta Jalón con brazos rectos, obligatorio en Pull"),
+)
 
 # Accepted spellings for the two units, normalised to Garmin's canonical key.
 # Without this, any value that is not exactly "kilogram" (e.g. "kg") silently
@@ -342,4 +348,8 @@ def lint(spec: StrengthWorkoutSpec) -> list[str]:
         for st in sets:
             if st.weight is not None and st.weight_unit != "kilogram":
                 out.append(f"block {i}: '{st.label or st.exercise_name}' weight is in pounds")
+    names = {s.exercise_name for b in spec.blocks for s in b.exercises}
+    for word, exercise, warning in REQUIRED_EXERCISES:
+        if word in spec.name and exercise not in names:
+            out.append(warning)
     return out

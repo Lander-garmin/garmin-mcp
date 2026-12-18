@@ -187,3 +187,50 @@ def test_category_without_exercise_name_raises(monkeypatch: pytest.MonkeyPatch) 
     )
     with pytest.raises(ValueError, match="without 'exercise_name'"):
         asyncio.run(server.preview_strength_workout(workout))
+
+
+def _named(name: str, exercise: tuple[str, str]) -> StrengthWorkoutInput:
+    """A one-block workout with ``exercise`` (category, exerciseName), weight in kg."""
+    category, exercise_name = exercise
+    return StrengthWorkoutInput(
+        name=name,
+        blocks=[
+            StrengthBlockInput(
+                sets=3,
+                rest_seconds=180,
+                exercises=[
+                    StrengthExerciseInput(
+                        name=exercise_name,
+                        exercise_name=exercise_name,
+                        category=category,
+                        reps=8,
+                        weight=50,
+                    )
+                ],
+            )
+        ],
+    )
+
+
+BENCH = ("BENCH_PRESS", "BARBELL_BENCH_PRESS")
+PULLDOWN = ("PULL_UP", "STRAIGHT_ARM_PULLDOWN")
+ROW = ("ROW", "BENT_OVER_ROW_WITH_BARBELL")
+
+
+def test_push_without_bench_press_warns() -> None:
+    with_bench = asyncio.run(
+        server.preview_strength_workout(_named("Plan J 17/12 Pesas Push", BENCH))
+    )
+    assert "Falta Press banca, obligatorio en Push" not in with_bench.warnings
+    without = asyncio.run(server.preview_strength_workout(_named("Plan J 17/12 Pesas Push", ROW)))
+    assert "Falta Press banca, obligatorio en Push" in without.warnings
+
+
+def test_pull_without_straight_arm_pulldown_warns() -> None:
+    warning = "Falta Jalón con brazos rectos, obligatorio en Pull"
+    with_it = asyncio.run(
+        server.preview_strength_workout(_named("Plan S 19/12 Pesas Pull", PULLDOWN))
+    )
+    assert warning not in with_it.warnings
+    without = asyncio.run(server.preview_strength_workout(_named("Plan S 19/12 Pesas Pull", ROW)))
+    assert warning in without.warnings

@@ -67,6 +67,15 @@ Principios del reparto:
 - Pesos en kg.
 - Las correcciones de Lander prevalecen sobre cualquier dato histórico o plantilla existente.
 
+### Ejercicios obligatorios
+- Todo entreno cuyo nombre contenga "Push" lleva SIEMPRE Press banca (category BENCH_PRESS,
+  exercise_name BARBELL_BENCH_PRESS, 77,5 kg x8, bloque propio).
+- Todo entreno cuyo nombre contenga "Pull" lleva SIEMPRE Jalón con brazos rectos (category PULL_UP,
+  exercise_name STRAIGHT_ARM_PULLDOWN, 34 kg x12).
+- Solo se quitan si Lander lo pide expresamente en esa conversación. Nunca por ajustar volumen,
+  tiempo o número de bloques. `preview_strength_workout` avisa en "warnings" si faltan, y con
+  warnings no se crea el entreno.
+
 ### HYROX PIERNAS (martes)
 1. Sentadilla (BARBELL_BACK_SQUAT) 80 kg x8. Peso FIJO.
 2. SUPERSERIE: Zancadas con mancuernas 17 kg x12 + Wall balls 6 kg x20.
